@@ -378,20 +378,20 @@ import (
     }
 ```
 
-### Working with traffic ip group managers
+### Working with Traffic IP Group Managers
 
 Traffic IP Group Managers are only used by Traffic IP Group to retrieve a list of Traffic Mangers when creating a Traffic IP Group. 
 
 #### Required Import
 
-In order to work with traffic ip group managers, import the traffic ip group package section:
+In order to work with Traffic IP Group Managers, import the Traffic IP Group package section:
 ```
 import (
     "github.com/sky-uk/go-brocade-vtm/api/traffic_ip_group_managers"
 )
 ```
 
-#### Getting the list of traffic ip group managers
+#### Getting the list of Traffic IP Group Managers
 
 ```
     api := trafficIpGroupManager.NewGetAll()
@@ -577,8 +577,6 @@ import (
 
 Run ```make``` in the root of the repository to build the ```go-brocade-vtm-cli``` binary. Once built the binary may be found in the root of the repository.
 
-Currently only rules may be managed by the cli.
-
 
 #### Authentication
 
@@ -595,6 +593,26 @@ $ export BROCADEVTM_SERVER=my-brocade-vtm.example.com:9070
 ```
 $ ./go-brocade-vtm-cli -h
 ```
+
+#### Working with monitors
+
+##### Create a monitor
+
+##### Show monitors
+
+##### Update monitor
+
+##### Delete monitor
+
+#### Working with pools
+
+##### Create a pool
+
+##### Show pools
+
+##### Update pool
+
+##### Delete pool
 
 #### Working with rules
 
@@ -631,3 +649,27 @@ To delete a rule
 ```
 $ ./go-brocade-vtm-cli rule-delete -name my-rule
 ```
+
+#### Working with SSL Server Keys
+
+##### Create a SSL Server Key
+
+##### Show SSL Server Keys
+
+##### Update SSL Server Key
+
+##### Delete SSL Server Key
+
+#### Working with Traffic IP Groups
+
+*Note: Traffic IP Groups uses Traffic IP Group Managers to obtain a list of Traffic Managers. Traffic IP Group Managers isn't for direct use.
+
+#### Working with Virtual Servers
+
+##### Create a Virtual Server
+
+##### Show Virtual Servers
+
+##### Update Virtual Server
+
+##### Delete Virtual Server
