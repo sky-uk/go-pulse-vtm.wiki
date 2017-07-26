@@ -821,6 +821,17 @@ $ ./go-brocade-vtm-cli traffic-ip-group-delete -name www.example.com
 
 
 #### Working with Virtual Servers
+The following Virtual Server attributes have been implemented:
+- name (Required, Default: none, the name of the virtual server)
+- connection-timeout (Optional, Default: 40, time in seconds to wait for data from a new connection)
+- enabled (Optional, Default: false, whether the virtual server is enabled or not)
+- keepalive (Optional, Default: false, whether keepalive should be used with remote clients)
+- keepalive-timeout (Optional, Default: 10, number of seconds an idle connection is kept alive)
+- listen-on-any (Optional, Default: false, whether to listen on all IP addresses)
+- listen-traffic-ip-group (Optional, Default: none, FQDN of the Traffic IP Group to listen on)
+- pool (Optional, Default: none, name of the pool to associate with the virtual server)
+- port (Optional, Default: 80, port to listen on)
+- protocol (Optional, Default: none, can be one of client_first, dns, dns_tcp, ftp, http, https, imaps, imapv2, imapv3, imapv4, ldap, ldaps, pop3, pop3s, rtsp, server_first, siptcp, sipudp, smtp, ssl, stream, telnet, udp or udpstreaming)
 
 ##### Create a Virtual Server
 
