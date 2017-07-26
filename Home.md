@@ -808,13 +808,13 @@ $ ./go-brocade-vtm-cli traffic-ip-group-show -name www.example.com
 Note: if an attribute isn't specified on the command line it will revert to it's default. See above for defaults.
 
 ```
-$ 
+$ ./go-brocade-vtm-cli traffic-ip-group-update -name www.example.com -enabled -listen-ip-address 10.120.1.46 -mode singlehosted -hash-source-port
 ```
 
 ##### Delete a Traffic IP Group
 
 ```
-$
+$ ./go-brocade-vtm-cli traffic-ip-group-delete -name www.example.com
 ```
 
 *Note: Traffic IP Groups uses Traffic IP Group Managers to obtain a list of Traffic Managers. Traffic IP Group Managers isn't for direct use.
