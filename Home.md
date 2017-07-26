@@ -779,14 +779,43 @@ $ ./go-brocade-vtm-cli ssl-server-key-delete -name example-ssl-key
 ```
 
 #### Working with Traffic IP Groups
+The following attributes are implemented in Traffic IP Groups:
+- enabled (Optional, Default: false, whether a Traffic IP Group is enabled or not)
+- hash-source-port (Optional, Default: false, whether or not the source port should be taken into account when deciding which Traffic Manager should handle the request)
+- listen-ip-address (Optional, Default: none, the IP address to raise on the Traffic Managers)
+- mode (Optional, Default: none(CLI), should be one of singlehosted, ec2elastic, ec2vpcelastic, ec2vpcprivate, multihosted, rhi) 
+- multicast-ip (Optional, Default: none, a valid multicast IP when using mulitcast)
 
 ##### Create a Traffic IP Group
 
+```
+$ ./go-brocade-vtm-cli traffic-ip-group-create -name www.example.com -enabled -listen-ip-address 10.120.1.45 -mode singlehosted
+```
+
 ##### Show Traffic IP Groups
 
+Show all Traffic IP Groups and their associated HRef
+```
+$ ./go-brocade-vtm-cli traffic-ip-group-show-all
+```
+
+Show a Traffic IP Group and it's attributes
+```
+$ ./go-brocade-vtm-cli traffic-ip-group-show -name www.example.com
+```
+
 ##### Update a Traffic IP Group
+Note: if an attribute isn't specified on the command line it will revert to it's default. See above for defaults.
+
+```
+$ 
+```
 
 ##### Delete a Traffic IP Group
+
+```
+$
+```
 
 *Note: Traffic IP Groups uses Traffic IP Group Managers to obtain a list of Traffic Managers. Traffic IP Group Managers isn't for direct use.
 
@@ -795,8 +824,25 @@ $ ./go-brocade-vtm-cli ssl-server-key-delete -name example-ssl-key
 
 ##### Create a Virtual Server
 
+```
+$
+```
+
 ##### Show Virtual Servers
 
+```
+$
+```
+
 ##### Update Virtual Server
+Note: if an attribute isn't specified on the command line it will revert to it's default. See above for defaults.
+
+```
+$
+```
 
 ##### Delete Virtual Server
+
+```
+$
+```
