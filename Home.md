@@ -861,5 +861,5 @@ $ ./go-brocade-vtm-cli virtual-server-update -name www.example.com -enabled -kee
 ##### Delete Virtual Server
 
 ```
-$ 
+$ ./go-brocade-vtm-cli virtual-server-delete -name www.example.com
 ```
