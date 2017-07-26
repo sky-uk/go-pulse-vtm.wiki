@@ -4,6 +4,7 @@
 
 This is the GoLang API wrapper for Brocade Virtual Traffic Manager (vTM).
 This wrapper uses the REST API interface provided by the vTM, currently version 3.8.
+There is also command line interface which can be built by running `make` in the root of this repo.
 
 
 ## Handled Resources
@@ -36,19 +37,8 @@ import(
 In order to get a client object authentication credentials needs to be
 provided. The REST API transport protocol is by default HTTPS and hence
 SSL encryption is used by default. Certificate handling behaviour can be 
-controlled via the ignoreSSL flag.
+controlled via the ignoreSSL flag. More information about the client and the Base API may be found here https://github.com/sky-uk/go-rest-api.
 
-
-```
-    client := brocadevtm.NewVTMClient(
-        serverUrl,  // https://<server>:<port>
-        username,
-        password,
-        ignoreSSL,  // if server should ignore SSL certificate checking
-        debug,      // if enhanced trace log is needed...
-        header,     // a set of header key/value pairs to use, not mandatory
-    )
-```
 
 ### Working with Monitors
 
@@ -72,20 +62,20 @@ import (
         log.Fatal(err)
     }
 
-    monitors := api.GetResponse()
+    monitors := api.ResponseObject().(*monitor.MonitorsList)
 ```
 
 
 #### Retrieving a single monitor
 
 ```
-    api := monitor.NewGetSingleMonitor( name )
+    api := monitor.NewGet( name )
     err := client.Do(api)
     if err != nil {
         log.Fatal(err)
     }
 
-    monitor := api.GetResponse()
+    monitor := api.ResponseObject().(*monitor.Monitor)
 ```
 
 #### Creating a monitor
@@ -102,7 +92,7 @@ import (
         log.Fatal(err)
     }
 
-    monCreated := api.GetResponse()
+    monCreated := api.ResponseObject().(*monitor.Monitor)
 ```
 
 #### Updating a monitor
@@ -119,7 +109,7 @@ import (
         log.Fatal(err)
     }
 
-    monUpdated := api.GetResponse()
+    monUpdated := api.ResponseObject().(*monitor.Monitor)
 ```
 
 #### Deleting a monitor
@@ -156,21 +146,20 @@ import (
         log.Fatal(err)
     }
 
-    // returns a pool.LBPoolList object
-    pools := api.GetResponse()
+    pools := api.ResponseObject().(*pool.LBPoolList)
 ```
 
 
 #### Retrieving a single pool
 
 ```
-    api := monitor.NewGetSingle(name)
+    api := monitor.NewGet(name)
     err := client.Do(api)
     if err != nil {
         log.Fatal(err)
     }
 
-    pool := api.GetResponse()
+    pool := api.ResponseObject().(*pool.Pool)
 ```
 
 #### Creating a pool
@@ -187,7 +176,7 @@ import (
         log.Fatal(err)
     }
 
-    poolCreated := api.GetResponse()
+    poolCreated := api..ResponseObject().(*pool.Pool)
 ```
 
 #### Updating a pool
@@ -204,7 +193,7 @@ import (
         log.Fatal(err)
     }
 
-    poolUpdated := api.GetResponse()
+    poolUpdated := api.ResponseObject().(*pool.Pool)
 ```
 
 #### Deleting a pool
@@ -241,22 +230,20 @@ import (
         log.Fatal(err)
     }
 
-    
-    // returns a sslServerKey.SSLServerKeysList object
-    keys := api.GetResponse()
+    keys := api.ResponseObject().(*sslServerKey.SSLServerKeysList)
 ```
 
 
 #### Retrieving a single server key
 
 ```
-    api := sslServerKey.NewGetSingle(name)
+    api := sslServerKey.NewGet(name)
     err := client.Do(api)
     if err != nil {
         log.Fatal(err)
     }
 
-    key := api.GetResponse()
+    key := api.ResponseObject().(*sslServerKey.SSLServerKey)
 ```
 
 #### Creating a server key
@@ -273,7 +260,7 @@ import (
         log.Fatal(err)
     }
 
-    keyCreated := api.GetResponse()
+    keyCreated := api.ResponseObject().(*sslServerKey.SSLServerKey)
 ```
 
 #### Updating a server key
@@ -290,7 +277,7 @@ import (
         log.Fatal(err)
     }
 
-    keyUpdated := api.GetResponse()
+    keyUpdated := api.ResponseObject().(*sslServerKey.SSLServerKey)
 ```
 
 #### Deleting a server key
@@ -322,38 +309,27 @@ import (
 
 ```
     // to get the list of all traffic managers
-    api := trafficIpGroups.NewGetAllTrafficManagers()
-    err := client.Do(api)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    // returns TrafficManagerChildren object
-    managers := api.GetResponse()
-
-
     api := trafficIpGroups.NewGetAll()
     err := client.Do(api)
     if err != nil {
         log.Fatal(err)
     }
 
-    
-    // returns a trafficIpGroups.TrafficManagerChildren object
-    keys := api.GetResponse()
+    trafficIPGroups := api.ResponseObject().(*trafficIpGroups.TrafficIPGroupList)
+
 ```
 
 
 #### Retrieving a single traffic IP group
 
 ```
-    api := trafficIpGroups.NewGetSingle(name)
+    api := trafficIpGroups.NewGet(name)
     err := client.Do(api)
     if err != nil {
         log.Fatal(err)
     }
 
-    tipg := api.GetResponse()
+    trafficIPGroup := api.ResponseObject().(*trafficIpGroups.TrafficIPGroup)
 ```
 
 #### Creating a traffic IP group
@@ -370,7 +346,7 @@ import (
         log.Fatal(err)
     }
 
-    tipgCreated := api.GetResponse()
+    tipgCreated := api.ResponseObject().(*trafficIpGroups.TrafficIPGroup)
 ```
 
 #### Updating a traffic IP group
@@ -387,7 +363,7 @@ import (
         log.Fatal(err)
     }
 
-    tipgUpdated := api.GetResponse()
+    tipgUpdated := api.ResponseObject().(*trafficIpGroups.TrafficIPGroup)
 ```
 
 #### Deleting a traffic IP group
@@ -400,6 +376,31 @@ import (
     } else {
         log.Printf("Traffic IP group %s deleted", name)
     }
+```
+
+### Working with traffic ip group managers
+
+Traffic IP Group Managers are only used by Traffic IP Group to retrieve a list of Traffic Mangers when creating a Traffic IP Group. 
+
+#### Importing proper packages
+
+In order to work with traffic ip group managers, import the traffic ip group package section:
+```
+import (
+    "github.com/sky-uk/go-brocade-vtm/api/traffic_ip_group_managers"
+)
+```
+
+#### Getting the list of traffic ip group managers
+
+```
+    api := trafficIpGroupManager.NewGetAll()
+    err := client.Do(api)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    trafficIPGroupManagers := api.ResponseObject().(*trafficIpGroupManager.TrafficManagerChildren)
 ```
 
 ### Working with virtual servers
@@ -424,22 +425,20 @@ import (
         log.Fatal(err)
     }
 
-    
-    // returns a virtualserver.VirtualServersList object
-    keys := api.GetResponse()
+    virtualServer := api.ResponseObject().(*virtualserver.VirtualServersList)
 ```
 
 
 #### Retrieving a single virtual server
 
 ```
-    api := virtualserver.NewGetSingle(name)
+    api := virtualserver.NewGet(name)
     err := client.Do(api)
     if err != nil {
         log.Fatal(err)
     }
 
-    vs := api.GetResponse()
+    virtualServer := api.ResponseObject().(*virtualserver.VirtualServer)
 ```
 
 #### Creating a virtual server
@@ -456,7 +455,7 @@ import (
         log.Fatal(err)
     }
 
-    vsCreated := api.GetResponse()
+    vsCreated := api.ResponseObject().(*virtualserver.VirtualServer)
 ```
 
 #### Updating a virtual server
@@ -473,7 +472,7 @@ import (
         log.Fatal(err)
     }
 
-    vsUpdated := api.GetResponse()
+    vsUpdated := api.ResponseObject().(*virtualserver.VirtualServer)
 ```
 
 #### Deleting a virtual server
@@ -509,23 +508,21 @@ import (
         log.Fatal(err)
     }
 
-    
-    // returns a rule.Rules object which contains the name and href of each rule.
-    rules := api.GetResponse()
+    rules := api.ResponseObject().(*rule.Rules)
 ```
 
 
 #### Retrieving a single rule
 
 ```
-    api := rule.NewGetRule(name)
+    api := rule.NewGet(name)
     err := client.Do(api)
     if err != nil {
         log.Fatal(err)
     }
 
     // Returns the traffic script as a string
-    trafficScript := api.GetResponse()
+    trafficScript := api.ResponseObject().(*[]byte)
 ```
 
 #### Creating a rule
@@ -554,7 +551,7 @@ import (
                                              connection.discard();
                                      }`)
                                      
-    api := virtualserver.NewUpdate( ruleName, updatedTrafficScript )
+    api := rule.NewUpdate( ruleName, updatedTrafficScript )
     err := client.Do(api)
     if err != nil {
         log.Fatal(err)
