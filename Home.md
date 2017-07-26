@@ -590,8 +590,15 @@ $ export BROCADEVTM_SERVER=my-brocade-vtm.example.com:9070
 
 #### Getting help
 
+Help for commands
 ```
 $ ./go-brocade-vtm-cli -h
+```
+
+Help for a sub-command
+E.g.
+```
+$ ./go-brocade-vtm-cli virtual-server-create -h
 ```
 
 #### Working with monitors
