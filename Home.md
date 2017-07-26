@@ -42,7 +42,7 @@ controlled via the ignoreSSL flag. More information about the client and the Bas
 
 ### Working with Monitors
 
-#### Importing proper packages
+#### Required Import
 
 In order to work with monitors, import the monitor package section:
 
@@ -126,7 +126,7 @@ import (
 
 ### Working with Pools
 
-#### Importing proper packages
+#### Required Import
 
 In order to work with pools, import the pool package section:
 
@@ -210,7 +210,7 @@ import (
 
 ### Working with Server keys
 
-#### Importing proper packages
+#### Required Import
 
 In order to work with server keys, import the pool package section:
 
@@ -294,7 +294,7 @@ import (
 
 ### Working with traffic IP groups
 
-#### Importing proper packages
+#### Required Import
 
 In order to work with traffic IP groups, import the traffic IP package section:
 
@@ -382,7 +382,7 @@ import (
 
 Traffic IP Group Managers are only used by Traffic IP Group to retrieve a list of Traffic Mangers when creating a Traffic IP Group. 
 
-#### Importing proper packages
+#### Required Import
 
 In order to work with traffic ip group managers, import the traffic ip group package section:
 ```
@@ -405,7 +405,7 @@ import (
 
 ### Working with virtual servers
 
-#### Importing proper packages
+#### Required Import
 
 In order to work with virtual servers, import the virtual server package section:
 
@@ -489,7 +489,7 @@ import (
 
 ### Working with rules
 
-#### Importing proper packages
+#### Required Import
      
      In order to work with rules, import the rule package section:
      
