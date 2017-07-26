@@ -595,12 +595,44 @@ $ ./go-brocade-vtm-cli -h
 ```
 
 #### Working with monitors
+Monitor is partially implemented. The following attributes may be specified when creating or updating a monitor:
+- authentication (Optional, Default: none, basic-auth string used to authenticate when testing a service)
+- delay (Optional, Default: 3, minimum seconds between calls to an endpoint)
+- failures (Optional, Default: 3, number of consecutive failed calls to an endpoint)
+- http-body-regex (Optional, Default: none, regular expression patter to match in the response body)
+- http-host-header (Optional, Default: none, host header sent in test request)
+- http-path (Optional, Default: '/', the endpoint to call)
+- name (Required, Default: none, name of the monitor)
+- timeout (Optional, Default: 3, maximum runtime of a call to an endpoint)
+- type (Optional, Default: http, type of monitor to use when calling an endpoint)
+- use-ssl (Optional, Default: false, whether the monitor should use SSL when calling the endpoint)
+- verbose (Optional, Default: false, whether the monitor should emit verbose logging)
+
 
 ##### Create a monitor
 
+```
+$ ./go-brocade-vtm-cli monitor-create -name example-monitor -delay 10 -failures 2 -http-path /health-check -timeout 2 -verbose
+```
+
 ##### Show monitors
 
+Show all monitors and their associated endpoint
+```
+$ ./go-brocade-vtm-cli monitor-show-all
+```
+
+Show a monitor and it's attributes
+```
+$ ./go-brocade-vtm-cli monitor-show -name example-monitor
+```
+
 ##### Update monitor
+Note: if an attribute isn't specified on the command line it will revert to it's default. See above for defaults.
+
+```
+$ ./go-brocade-vtm-cli 
+```
 
 ##### Delete monitor
 
