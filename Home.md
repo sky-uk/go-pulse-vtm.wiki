@@ -641,49 +641,87 @@ $ ./go-brocade-vtm-cli monitor-delete -name example-monitor
 ```
 
 #### Working with pools
+Pool is partially implemented. The following attributes may be specified when creating or updating a pool:
+- name (Required, Default: none, name of the pool)
+- nodes (Optional, Default: none, comma separated list of nodes and their ports. E.g. node01.example.com:80,node02.example.com:80....)
+- priority (Optional, Default: 10, priority assigned to all nodes)
+- state (Optional, Default: active, whether a node is active in the pool or not. Applies to all nodes in the pool)
+- weight (Optional, Default: 1, weighting assigned to a node in the pool. Applies equally to all nodes)
 
 ##### Create a pool
 
+```
+$ ./go-brocade-vtm-cli pool-create -name example-pool -nodes node01.example.com:80,node02.example.com:80
+```
+
 ##### Show pools
 
+Show a list of pools and their associated HRef
+```
+$ ./go-brocade-vtm-cli pool-show-all
+```
+
+Show the attributes for a pool
+```
+$ ./go-brocade-vtm-cli pool-show -name example-pool
+```
+
 ##### Update pool
+Note: if an attribute isn't specified on the command line it will revert to it's default. See above for defaults.
+
+```
+$ ./go-brocade-vtm-cli pool-update -name example-pool -nodes node01.example.com:80,node02.example.com:80,node03.example.com:80 -state draining
+```
 
 ##### Delete pool
 
+```
+$ ./go-brocade-vtm-cli pool-delete -name example-pool
+```
+
 #### Working with rules
+Before creating a rule a Brocade vTM Traffic Script needs to be created in a file on the local machine.
+
+##### Example Traffic Script
+
+```
+if( http.responseHeaderExists( "Keep-Alive" ) == 0) {
+  http.removeResponseHeader( "Keep-Alive" ); 
+}
+```
 
 ##### Create a rule
 
 To create a rule ensure the traffic script is in the file /path/to/traffic_script.
 
 ```
-$ ./go-brocade-vtm-cli rule-create -name my-rule -script /path/to/traffic_script
+$ ./go-brocade-vtm-cli rule-create -name example-rule -script /path/to/traffic_script
 ```
 
 ##### Showing rules
 
-To list all rules.
+To list all rules and their associated HRef.
 ```
 $ ./go-brocade-vtm-cli rule-show-all
 ```
 
-To show a rule called 'my-rule'.
+To show a rule called 'example-rule'.
 ```
-$ ./go-brocade-vtm-cli rule-show -name my-rule
+$ ./go-brocade-vtm-cli rule-show -name example-rule
 ```
 
 ##### Updating a rule
 
-To update a rule called 'my-rule' with the traffic script (file) /path/to/updated_traffic_script.
+To update a rule called 'example-rule' with the traffic script (file) /path/to/updated_traffic_script.
 ```
-$ ./go-brocade-vtm-cli rule-update -name my-rule -script /path/to/updated_traffic_script
+$ ./go-brocade-vtm-cli rule-update -name example-rule -script /path/to/updated_traffic_script
 ```
 
 ##### Deleting a rule
 
 To delete a rule
 ```
-$ ./go-brocade-vtm-cli rule-delete -name my-rule
+$ ./go-brocade-vtm-cli rule-delete -name example-rule
 ```
 
 #### Working with SSL Server Keys
