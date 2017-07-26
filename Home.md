@@ -836,24 +836,30 @@ The following Virtual Server attributes have been implemented:
 ##### Create a Virtual Server
 
 ```
-$
+$ ./go-brocade-vtm-cli virtual-server-create -name www.example.com -enabled -keepalive -keepalive-timeout 60 -listen-traffic-ip-group www.example.com -pool example-pool -port 80 -protocol http
 ```
 
 ##### Show Virtual Servers
 
+Show all Virtual Servers and their associated HRef
 ```
-$
+$ ./go-brocade-vtm-cli virtual-server-show-all
+```
+
+Show a Virtual Server and it's attributes
+```
+$ ./go-brocade-vtm-cli virtual-server-show -name www.example.com
 ```
 
 ##### Update Virtual Server
 Note: if an attribute isn't specified on the command line it will revert to it's default. See above for defaults.
 
 ```
-$
+$ ./go-brocade-vtm-cli virtual-server-update -name www.example.com -enabled -keepalive -keepalive-timeout 90 -listen-traffic-ip-group www.example.com -pool example-pool -port 80 -protocol http
 ```
 
 ##### Delete Virtual Server
 
 ```
-$
+$ 
 ```
