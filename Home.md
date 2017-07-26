@@ -738,15 +738,45 @@ Generate certificate
 $ openssl req -x509 -sha256 -days 365 -key example.com.key -in example.com.csr -out example.com.crt
 ```
 
+The following attributes are implemented for SSL Server Keys:
+- name (Required, Default: none, the name of the SSL Server Key)
+- note (Optional, Default: none, a note assigned to the SSL Server Key)
+- certificate-file (Optional, Default: none, the path to a valid certificate file)
+- csr-file (Optional, Default: none, the path to a valid CSR file)
+- private-key-file (Optional, Default: none, the path to a valid private key file)
 
 
 ##### Create a SSL Server Key
 
+```
+$ ./go-brocade-vtm-cli ssl-server-key-create -name example-ssl-key -note example.com -certificate-file /path/to/example.com.crt -csr-file /path/to/example.com.csr -private-key-file /path/to/example.com.key
+```
+
 ##### Show SSL Server Keys
+
+Show a list of SSL Server Keys and their associated HRef
+
+```
+$ ./go-brocade-vtm-cli ssl-server-key-show-all
+```
+
+Show a SSL Server Key (doesn't include the private key)
+
+```
+$ ./go-brocade-vtm-cli ssh-server-key-show -name example-ssl-key
+```
 
 ##### Update SSL Server Key
 
+```
+$ ./go-brocade-vtm-cli ssl-server-key-update -name example-ssl-key -note another-example.com -certificate-file /path/to/another-example.com.crt -csr-file /path/to/another-example.com.csr -private-key-file /path/to/another-example.com.key 
+```
+
 ##### Delete SSL Server Key
+
+```
+$ ./go-brocade-vtm-cli ssl-server-key-delete -name example-ssl-key
+```
 
 #### Working with Traffic IP Groups
 
