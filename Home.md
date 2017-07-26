@@ -725,6 +725,20 @@ $ ./go-brocade-vtm-cli rule-delete -name example-rule
 ```
 
 #### Working with SSL Server Keys
+Before adding a SSL Server Key to the Brocade vTM create the private key (RSA), certificate and CSR.
+The following assumes an appropriate OpenSSL configuration exists. The values given are just for example and not recommendations.
+
+Create CSR and private key
+```
+$ openssl req -new -newkey rsa:4096 -nodes -keyout example.com.key -out example.com.csr -subj "/CN=example.com" -config open_ssl.cnf
+```
+
+Generate certificate
+```
+$ openssl req -x509 -sha256 -days 365 -key example.com.key -in example.com.csr -out example.com.crt
+```
+
+
 
 ##### Create a SSL Server Key
 
@@ -736,7 +750,16 @@ $ ./go-brocade-vtm-cli rule-delete -name example-rule
 
 #### Working with Traffic IP Groups
 
+##### Create a Traffic IP Group
+
+##### Show Traffic IP Groups
+
+##### Update a Traffic IP Group
+
+##### Delete a Traffic IP Group
+
 *Note: Traffic IP Groups uses Traffic IP Group Managers to obtain a list of Traffic Managers. Traffic IP Group Managers isn't for direct use.
+
 
 #### Working with Virtual Servers
 
