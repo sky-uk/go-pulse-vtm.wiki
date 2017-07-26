@@ -612,7 +612,7 @@ Monitor is partially implemented. The following attributes may be specified when
 ##### Create a monitor
 
 ```
-$ ./go-brocade-vtm-cli monitor-create -name example-monitor -delay 10 -failures 2 -http-path /health-check -timeout 2 -verbose
+$ ./go-brocade-vtm-cli monitor-create -name example-monitor -delay 10 -failures 2 -http-path /health-check -timeout 2 -verbose -type http
 ```
 
 ##### Show monitors
@@ -631,10 +631,14 @@ $ ./go-brocade-vtm-cli monitor-show -name example-monitor
 Note: if an attribute isn't specified on the command line it will revert to it's default. See above for defaults.
 
 ```
-$ ./go-brocade-vtm-cli 
+$ ./go-brocade-vtm-cli monitor-update -name example-monitor -delay 10 -failures 2 -http-path /my-app/health-check -timeout 2 -verbose -type http 
 ```
 
 ##### Delete monitor
+
+```
+$ ./go-brocade-vtm-cli monitor-delete -name example-monitor
+```
 
 #### Working with pools
 
