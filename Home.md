@@ -17,7 +17,7 @@ There is also command line interface which can be built by running `make` in the
 | Traffic IP Group        |   Y    |   Y   |    Y    |   Y    |
 | Virtual Server          |   Y    |   Y   |    Y    |   Y    |
 | Rule                    |   Y    |   Y   |    Y    |   Y    |
-
+| User Group              |   Y    |   Y   |    Y    |   Y    |
 ### Notes
 [1] : Currently only HTTP monitoring is supported
 
