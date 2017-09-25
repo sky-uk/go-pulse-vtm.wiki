@@ -11,6 +11,7 @@ There is also command line interface which can be built by running `make` in the
 
 | Resource                | Create | Read  | Update  | Delete |
 |-------------------------|--------|-------|---------|--------|
+| Location                |   Y    |   Y   |    Y    |   Y    |
 | Monitor [1]             |   Y    |   Y   |    Y    |   Y    |
 | Pool                    |   Y    |   Y   |    Y    |   Y    |
 | SSL Server Key          |   Y    |   Y   |    Y    |   Y    |
@@ -39,6 +40,79 @@ provided. The REST API transport protocol is by default HTTPS and hence
 SSL encryption is used by default. Certificate handling behaviour can be 
 controlled via the ignoreSSL flag. More information about the client and the Base API may be found here https://github.com/sky-uk/go-rest-api.
 
+### Working with Locations
+
+#### Required Import
+In order to work with monitors, import the monitor package section:
+
+```
+import (
+    "github.com/sky-uk/go-brocade-vtm/api/location"
+)
+```
+
+#### Getting the list of locations
+```
+    api := location.NewGetAll()
+    err := client.Do(api)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    locations := api.ResponseObject().(*location.Locations)
+```
+
+#### Retrieving a single location
+```
+    api := location.NewGet( name )
+    err := client.Do(api)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    location := api.ResponseObject().(*location.Location)
+```
+
+#### Creating a location
+```
+    newLocation := location.Location{
+        ...
+    }
+
+    api := location.NewCreate( name, newLocation )
+    err := client.Do(api)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    createdLocation := api.ResponseObject().(*location.Location)
+```
+
+#### Updating a location
+```
+    updateLocation := location.Location{
+        ...
+    }
+
+    api := location.NewUpdate( name, updateLocation )
+    err := client.Do(api)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    updatedLocation := api.ResponseObject().(*location.Location)
+```
+
+#### Deleting a location
+```
+    api := location.NewDelete( name )
+    err := client.Do(api)
+    if err != nil {
+        log.Fatal(err)
+    } else {
+        log.Printf("Location %s deleted", name)
+    }
+```
 
 ### Working with Monitors
 
@@ -600,6 +674,18 @@ E.g.
 ```
 $ ./go-brocade-vtm-cli virtual-server-create -h
 ```
+
+#### Working with locations
+Location is currently unavailable via the CLI. The following documentation will be for locations once it is available in the CLI.
+
+The following attributes may be specified when creating or updating a location:
+- id (Optional, Default: none, the location identifier) 
+- latitude (Optional, Default: 0.0, the latitude of the location)
+- longitude (Optional, Default: 0.0, the longitude of the location)
+- name (Required, Default: none, the name of the location)
+- note (Optional, Default: none, optional note for the location)
+- type (Optional, Default: config, can be either config or glb)
+
 
 #### Working with monitors
 Monitor is partially implemented. The following attributes may be specified when creating or updating a monitor:
