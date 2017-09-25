@@ -43,7 +43,7 @@ controlled via the ignoreSSL flag. More information about the client and the Bas
 ### Working with Locations
 
 #### Required Import
-In order to work with monitors, import the monitor package section:
+In order to work with locations, import the location package section:
 
 ```
 import (
@@ -676,7 +676,7 @@ $ ./go-brocade-vtm-cli virtual-server-create -h
 ```
 
 #### Working with locations
-Location is currently unavailable via the CLI. The following documentation will be for locations once it is available in the CLI.
+Location is currently unavailable via the CLI. The following documentation will be for location once it is available in the CLI.
 
 The following attributes may be specified when creating or updating a location:
 - id (Optional, Default: none, the location identifier) 
