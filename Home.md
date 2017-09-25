@@ -686,6 +686,31 @@ The following attributes may be specified when creating or updating a location:
 - note (Optional, Default: none, optional note for the location)
 - type (Optional, Default: config, can be either config or glb)
 
+##### Create a location
+```
+$ ./go-brocade-vtm-cli location-create -name example-location -latitude 51.5 -longitude -0.13 -node my-location -type glb
+```
+
+##### Show locations
+Show all locations and their associated endpoint
+```
+$ ./go-brocade-vtm-cli location-show-all
+```
+
+Show a location and it's attributes
+```
+$ ./go-brocade-vtm-cli location-show -name example-location
+```
+
+##### Update location
+```
+$ ./go-brocade-vtm-cli location-create -name example-location -latitude 31.5 -longitude -10.13 -node my-new-location -type glb
+```
+
+##### Delete location
+```
+$ ./go-brocade-vtm-cli location-delete -name example-location
+```
 
 #### Working with monitors
 Monitor is partially implemented. The following attributes may be specified when creating or updating a monitor:
