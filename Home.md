@@ -63,7 +63,7 @@ is anyhow set to "application/json"
         Headers:   headers,
 	}
 
-    client, err := Connect(params)
+    client, err := api.Connect(params)
 ```
 
 ## Dealing with configuration resources
