@@ -144,3 +144,40 @@ The ``GetState`` API returns the current state for the passed server node name
 ```
     state, err := client.GetState(<server name>)
 ```
+
+## Functions useful to traverse the tree of resources
+As resources are hierarchically organized as a tree, the next functions are provided to help browse the tree content.
+
+### Set the configuration resources tree root as current root path
+```
+client.WorkWithConfigurationResources()
+```
+
+### Set the status resources tree root as current root path
+```
+client.WorkWithStatus()
+```
+
+### Traversing the resource tree from a given tree location
+The ``TraverseTree`` function traverses the tree of resources starting from the given root. It returns a map with all resources found keyed by their url.
+```
+err = client.TraverseTree(<root path>, <pointer to map>)
+```
+
+#### Example
+Traversing all information resources:
+```
+        // get a client...
+        client, err := api.Connect(...)
+
+	client.WorkWithStatus()
+	resources := make(map[string]interface{})
+	err = client.TraverseTree(client.RootPath, resources)
+	if err != nil {
+		t.Fatal("Error traversing tree: ", err)
+	}
+
+	for url := range resources {
+		log.Println("Found Resource URL: ", url)
+	}
+```
