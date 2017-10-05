@@ -5,7 +5,7 @@ Starting from version 0.4.0 the API has been completely reviewed, this wiki page
 This wrapper uses the REST API interface provided by the vTM, version 3.8.
 
 
-## Handled Resources
+## Resources defined in the schema
 The following is the list of the resources managed by the API. The list is a limited subset of all the resources exposed by the Brocade vTM REST API Server and, moreover, for some of them the set of defined attributes is far from being complete (though representing the minimal subset that provides most of the resource usage).
 The schema is bond to version 3.8 of the Brocade vTM REST API Server. The schema is not going to be upgraded to current and future releases of the REST API schema.
 
