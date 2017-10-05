@@ -6,6 +6,7 @@ Starting from version 0.4 the API has been heavily redesigned.
 This wiki page refers to the new (and current) design of the API.
 For proper use of API release 0.3.x (not supported any more) please refer to this [wiki page](https://github.com/sky-uk/go-brocade-vtm/wiki/Binding-library-v0.3.x-usage).
 This wiki page refers to the API version 0.4.2. 
+For any information related with the Brocade vTM resources and attributes please refer to the official Brocade Virtual Traffic Manager REST API Guide consistent with your server release.
 
 ## Key features of the API
 * Resources for any CRUD operation can be defined either as structs (for a subset of all resources supported by the 3.8 version of the REST API Server) or as maps, hence basically CRUD operations on any resource is supported.  
