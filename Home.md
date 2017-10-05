@@ -103,7 +103,7 @@ created/updated resource is provided back.
 #### Retrieve a resource by its url
 ##### Synopsys
 ```
-    err := client.GetByURL(<resource type>, <resource name>, <pointer to map/struct>)
+    err := client.GetByURL(<resource type>, <resource url>, <pointer to map/struct>)
 ```
 
 ### Deleting a resource
