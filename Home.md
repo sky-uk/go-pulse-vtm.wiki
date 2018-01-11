@@ -18,7 +18,7 @@ For any information related with the Pulse Secure vTM resources and attributes p
 
 ## Resources defined in the schema
 The following is the list of the resources managed by the API as structs (but any resource can be managed as map as well). The list is a limited subset of all the resources exposed by the Pulse vTM REST API Server and, moreover, for some of them the set of defined attributes is far from being complete (though representing the minimal subset that provides most of the resource usage).
-The schema is bond to version 3.8 of the Pulse vTM REST API Server. The schema is not going to be upgraded to current and future releases of the Brocade vTM REST API Server schema. All schema resources can be found under the ``api/model/3.8`` folder.
+The schema is bond to version 3.8 of the Pulse vTM REST API Server. The schema is not going to be upgraded to current and future releases of the Pulse vTM REST API Server schema. All schema resources can be found under the ``api/model/3.8`` folder.
 
 | Resource Name           | Resource URI            | Create | Read  | Update  | Delete |
 |-------------------------|-------------------------|--------|-------|---------|--------|
