@@ -1,24 +1,24 @@
-# go-brocadev-tm - Go Bindings for the Brocade Virtual Traffic Manager (vTM)
+# go-pulse-vtm - Go Bindings for the Pulse Secure Virtual Traffic Manager (vTM)
 
 ## Overview
-This is the GoLang API wrapper for Brocade Virtual Traffic Manager (vTM).
+This is the GoLang API wrapper for Pulse Secure Virtual Traffic Manager (vTM).
 Starting from version 0.4 the API has been heavily redesigned.
 This wiki page refers to the new (and current) design of the API.
-For proper use of API release 0.3.x (not supported any more) please refer to this [wiki page](https://github.com/sky-uk/go-brocade-vtm/wiki/Binding-library-v0.3.x-usage).
+For proper use of API release 0.3.x (not supported any more) please refer to this [wiki page](https://github.com/sky-uk/go-pulse-vtm/wiki/Binding-library-v0.3.x-usage).
 This wiki page refers to the API version 0.4.2. 
 
-For any information related with the Brocade vTM resources and attributes please refer to the official Brocade Virtual Traffic Manager REST API Guide consistent with your server release.
+For any information related with the Pulse Secure vTM resources and attributes please refer to the official Pulse Secure Virtual Traffic Manager REST API Guide consistent with your server release.
 
 ## Key features of the API
 * Resources for any CRUD operation can be defined either as structs (for a subset of all resources supported by the 3.8 version of the REST API Server) or as maps, hence basically CRUD operations on any resource is supported.  
-* Any BrocadevTM REST API Server version is supported. A specific version can be passed at connection time. If no version is specified, the API wrapper connects to the BrocadevTM REST API Server, retrieves the list of all supported versions and use the highest available one.
+* Any PulsevTM REST API Server version is supported. A specific version can be passed at connection time. If no version is specified, the API wrapper connects to the PulsevTM REST API Server, retrieves the list of all supported versions and use the highest available one.
 * Support for all resource types, including information and statistics resources.
 
 
 
 ## Resources defined in the schema
-The following is the list of the resources managed by the API as structs (but any resource can be managed as map as well). The list is a limited subset of all the resources exposed by the Brocade vTM REST API Server and, moreover, for some of them the set of defined attributes is far from being complete (though representing the minimal subset that provides most of the resource usage).
-The schema is bond to version 3.8 of the Brocade vTM REST API Server. The schema is not going to be upgraded to current and future releases of the Brocade vTM REST API Server schema. All schema resources can be found under the ``api/model/3.8`` folder.
+The following is the list of the resources managed by the API as structs (but any resource can be managed as map as well). The list is a limited subset of all the resources exposed by the Pulse vTM REST API Server and, moreover, for some of them the set of defined attributes is far from being complete (though representing the minimal subset that provides most of the resource usage).
+The schema is bond to version 3.8 of the Pulse vTM REST API Server. The schema is not going to be upgraded to current and future releases of the Brocade vTM REST API Server schema. All schema resources can be found under the ``api/model/3.8`` folder.
 
 | Resource Name           | Resource URI            | Create | Read  | Update  | Delete |
 |-------------------------|-------------------------|--------|-------|---------|--------|
@@ -41,10 +41,10 @@ The schema is bond to version 3.8 of the Brocade vTM REST API Server. The schema
 ## Importing the API
 
 ```
-    import("github.com/sky-uk/go-brocade-vtm/api")
+    import("github.com/sky-uk/go-pulse-vtm/api")
 ```
 
-## Connecting to a BrocadevTM server
+## Connecting to a PulsevTM server
 The Connect API returns a client object or an error in case of issues.
 The APIVersion parameter can be used to specify a server API version to use;
 in case it is not provided, the list of available API versions is retrieved
