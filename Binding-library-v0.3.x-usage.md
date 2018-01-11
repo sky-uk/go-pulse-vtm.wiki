@@ -6,8 +6,8 @@ This wrapper uses the REST API interface provided by the vTM, version 3.8.
 
 
 ## Resources defined in the schema
-The following is the list of the resources managed by the API. The list is a limited subset of all the resources exposed by the Brocade vTM REST API Server and, moreover, for some of them the set of defined attributes is far from being complete (though representing the minimal subset that provides most of the resource usage).
-The schema is bond to version 3.8 of the Brocade vTM REST API Server. The schema is not going to be upgraded to current and future releases of the REST API schema.
+The following is the list of the resources managed by the API. The list is a limited subset of all the resources exposed by the Pulse vTM REST API Server and, moreover, for some of them the set of defined attributes is far from being complete (though representing the minimal subset that provides most of the resource usage).
+The schema is bond to version 3.8 of the Pulse vTM REST API Server. The schema is not going to be upgraded to current and future releases of the REST API schema.
 
 | Resource Name           | Resource URI            | Create | Read  | Update  | Delete |
 |-------------------------|-------------------------|--------|-------|---------|--------|
@@ -35,7 +35,7 @@ What follows is consistent for any release of the binding prior to 0.4.0 and is 
 
 ```
 import(
-    "github.com/sky-uk/go-brocade-vtm"
+    "github.com/sky-uk/go-pulse-vtm"
 )
 ```
 
@@ -53,7 +53,7 @@ In order to work with locations, import the location package section:
 
 ```
 import (
-    "github.com/sky-uk/go-brocade-vtm/api/location"
+    "github.com/sky-uk/go-pulse-vtm/api/location"
 )
 ```
 
@@ -128,7 +128,7 @@ In order to work with monitors, import the monitor package section:
 
 ```
 import (
-    "github.com/sky-uk/go-brocade-vtm/api/monitor"
+    "github.com/sky-uk/go-pulse-vtm/api/monitor"
 )
 ```
 
@@ -212,7 +212,7 @@ In order to work with pools, import the pool package section:
 
 ```
 import (
-    "github.com/sky-uk/go-brocade-vtm/api/pool"
+    "github.com/sky-uk/go-pulse-vtm/api/pool"
 )
 ```
 
@@ -296,7 +296,7 @@ In order to work with server keys, import the pool package section:
 
 ```
 import (
-    "github.com/sky-uk/go-brocade-vtm/api/sslServerKey"
+    "github.com/sky-uk/go-pulse-vtm/api/sslServerKey"
 )
 ```
 
@@ -380,7 +380,7 @@ In order to work with traffic IP groups, import the traffic IP package section:
 
 ```
 import (
-    "github.com/sky-uk/go-brocade-vtm/api/trafficIpGroups"
+    "github.com/sky-uk/go-pulse-vtm/api/trafficIpGroups"
 )
 ```
 
@@ -467,7 +467,7 @@ Traffic IP Group Managers are only used by Traffic IP Group to retrieve a list o
 In order to work with Traffic IP Group Managers, import the Traffic IP Group package section:
 ```
 import (
-    "github.com/sky-uk/go-brocade-vtm/api/traffic_ip_group_managers"
+    "github.com/sky-uk/go-pulse-vtm/api/traffic_ip_group_managers"
 )
 ```
 
@@ -491,7 +491,7 @@ In order to work with virtual servers, import the virtual server package section
 
 ```
 import (
-    "github.com/sky-uk/go-brocade-vtm/api/virtualserver"
+    "github.com/sky-uk/go-pulse-vtm/api/virtualserver"
 )
 ```
 
@@ -575,7 +575,7 @@ import (
      
      ```
      import (
-         "github.com/sky-uk/go-brocade-vtm/api/rule"
+         "github.com/sky-uk/go-pulse-vtm/api/rule"
      )
      ```
      
